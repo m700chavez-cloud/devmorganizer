@@ -1,0 +1,108 @@
+<!DOCTYPE html> 
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Organizador</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- 🔥 ESTILO CON FONDO -->
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+
+      /* 🖼️ IMAGEN DE FONDO */
+      background: 
+        linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+        url("./dev.png.png");
+
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+
+      color: white;
+    }
+
+    header {
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    .Counter {
+      width: 350px;
+      margin: 80px auto;
+      padding: 30px;
+      border-radius: 20px;
+
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+
+      border: 1px solid rgba(255,255,255,0.2);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+
+      text-align: center;
+    }
+
+    .boton-redireccion {
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #00c6ff, #7b2ff7);
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    /* 🔵 BOTÓN DISCORD */
+    .boton-discord {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 12px 25px;
+      border-radius: 12px;
+
+      background: linear-gradient(135deg, #5865F2, #7289DA);
+
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+
+      box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+      transition: all 0.3s ease;
+    }
+
+    .boton-discord:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 20px #5865F2;
+    }
+  </style>
+</head>
+
+<body> 
+  <header>
+    <h1>Modulo de desarrollo</h1>
+  </header>
+
+  <div class="Counter">
+    <h1>Bienvenido organizador</h1>
+    <p>Bienvenido a la parte estructural del competitivo</p>
+    
+    <a href="development2.html" class="boton-redireccion">
+      Haz click aquí
+    </a>
+
+    <!-- 🔥 SEPARADOR -->
+    <hr style="margin:20px 0; border-color: rgba(255,255,255,0.2);">
+
+    <!-- 🌐 APARTADO DISCORD -->
+    <h3>🌐 Únete a nuestro servidor</h3>
+
+    <a href="https://discord.gg/SB73J6R37U" target="_blank" class="boton-discord">
+       Entrar a Discord
+    </a>
+
+  </div>
+
+</body>
+</html>

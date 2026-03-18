@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Puntuación</title>
+
+  <!-- 🔥 LIBRERÍA EXCEL -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      color: white;
+
+      background: 
+        linear-gradient(rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.95)),
+        url("./dev.png.png");
+
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    header {
+      text-align: center;
+      padding: 20px;
+    }
+
+    header h1 {
+      font-size: 2.3em;
+      text-shadow: 0 0 15px rgba(255,255,255,0.3);
+    }
+
+    /* 🔥 CONTENEDOR PRINCIPAL */
+    .Counter {
+      width: 90%;
+      max-width: 900px;
+      margin: auto;
+      padding: 30px;
+      border-radius: 25px;
+
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(15px);
+
+      box-shadow: 0 10px 40px rgba(0,0,0,0.8);
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+    }
+
+    /* 🧊 INPUTS ELEGANTES */
+    .inputs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    input {
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+      width: 150px;
+
+      background: rgba(255,255,255,0.1);
+      color: white;
+    }
+
+    input::placeholder {
+      color: rgba(255,255,255,0.6);
+    }
+
+    /* 🔘 BOTONES PRO */
+    button {
+      padding: 10px 20px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+
+      background: linear-gradient(135deg, #289b1e, #199c41);
+      color: white;
+
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px #7b2ff7;
+    }
+
+    /* 🔥 MARCO PRO */
+    .tabla-container {
+      margin-top: 25px;
+      padding: 15px;
+      border-radius: 20px;
+
+      background: linear-gradient(135deg, #14195ad7, #2029a7);
+
+      box-shadow: 
+        0 0 25px rgba(0,0,0,0.8),
+        0 0 40px rgba(123,47,247,0.3);
+
+      transition: all 0.4s ease;
+    }
+
+    .tabla-container.activa {
+      transform: scale(1.02);
+      box-shadow: 
+        0 0 30px #131b46,
+        0 0 60px #042346;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: rgba(15, 23, 42, 0.95);
+      border-radius: 15px;
+      overflow: hidden;
+    }
+
+    th {
+      background: linear-gradient(90deg, #259e9e, #050505);
+      padding: 12px;
+      font-size: 0.9em;
+      letter-spacing: 1px;
+    }
+
+    td {
+      padding: 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    tr:hover {
+      background: rgba(255,255,255,0.08);
+    }
+
+    /* 🏆 TOP 3 CON EFECTO */
+    tr:nth-child(1) td {
+      color: gold;
+      font-weight: bold;
+      text-shadow: 0 0 8px gold;
+    }
+
+    tr:nth-child(2) td {
+      color: silver;
+    }
+
+    tr:nth-child(3) td {
+      color: #cd7f32;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>🏆 Sistema de Puntuación</h1>
+  </header>
+
+  <div class="Counter">
+
+    <h2>Tabla de equipos</h2>
+
+    <!-- 🔥 INPUTS ORDENADOS -->
+    <div class="inputs">
+      <input type="text" id="equipo" placeholder="Equipo">
+      <input type="number" id="kills" placeholder="Kills">
+      <input type="number" id="pkills" placeholder="Puntos kill">
+      <input type="number" id="posicion" placeholder="Posición">
+    </div>
+
+    <button onclick="agregarEquipo()">➕ Agregar equipo</button>
+    <button onclick="exportarExcelPro()"> Descargar Excel</button>
+
+    <!-- 🔥 TABLA -->
+    <div class="tabla-container" id="marcoTabla">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Equipo</th>
+            <th>Kills</th>
+            <th>P. Kills</th>
+            <th>Posición</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody id="tablaEquipos"></tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <script>
+    let equipos = [];
+
+    function agregarEquipo() {
+      const equipo = document.getElementById("equipo").value;
+      const kills = parseInt(document.getElementById("kills").value);
+      const pkills = parseInt(document.getElementById("pkills").value);
+      const posicion = parseInt(document.getElementById("posicion").value);
+
+      if (!equipo || isNaN(kills) || isNaN(pkills) || isNaN(posicion)) {
+        alert("Completa todos los campos");
+        return;
+      }
+
+      const total = (kills * pkills) + posicion;
+
+      equipos.push({ equipo, kills, pkills, posicion, total });
+
+      actualizarTabla();
+
+      document.getElementById("equipo").value = "";
+      document.getElementById("kills").value = "";
+      document.getElementById("pkills").value = "";
+      document.getElementById("posicion").value = "";
+    }
+
+    function actualizarTabla() {
+      const tabla = document.getElementById("tablaEquipos");
+      const marco = document.getElementById("marcoTabla");
+
+      tabla.innerHTML = "";
+
+      equipos.sort((a, b) => b.total - a.total);
+
+      equipos.forEach((e, index) => {
+        const fila = document.createElement("tr");
+
+        fila.innerHTML = `
+          <td>${index + 1}</td>
+          <td>${e.equipo}</td>
+          <td>${e.kills}</td>
+          <td>${e.pkills}</td>
+          <td>${e.posicion}</td>
+          <td>${e.total}</td>
+        `;
+
+        tabla.appendChild(fila);
+      });
+
+      marco.classList.add("activa");
+      setTimeout(() => marco.classList.remove("activa"), 500);
+    }
+
+    function exportarExcelPro() {
+      let data = [["#", "Equipo", "Kills", "P. Kills", "Posición", "Total"]];
+
+      equipos.forEach((e, index) => {
+        data.push([index + 1, e.equipo, e.kills, e.pkills, e.posicion, e.total]);
+      });
+
+      const ws = XLSX.utils.aoa_to_sheet(data);
+
+      ws["!cols"] = [
+        { wch: 5 },
+        { wch: 20 },
+        { wch: 10 },
+        { wch: 12 },
+        { wch: 12 },
+        { wch: 10 }
+      ];
+
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, "Ranking");
+
+      XLSX.writeFile(wb, "ranking_pro.xlsx");
+    }
+  </script>
+
+</body>
+</html>
